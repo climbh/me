@@ -1,0 +1,62 @@
+- generic [ref=e4]:
+  - banner [ref=e5]:
+    - link "返回首页" [ref=e6] [cursor=pointer]:
+      - /url: /
+      - text: H
+    - navigation "主导航" [ref=e7]:
+      - link "首页" [ref=e8] [cursor=pointer]:
+        - /url: /
+      - link "作品" [ref=e9] [cursor=pointer]:
+        - /url: /works
+      - link "笔记" [ref=e10] [cursor=pointer]:
+        - /url: /notes
+    - button "切换到深色主题" [ref=e11] [cursor=pointer]
+  - main [ref=e14]:
+    - region [ref=e15]:
+      - generic [ref=e16]:
+        - heading "Hi, I'm climbh, welcome to my space ." [level=1] [ref=e17]
+        - generic [ref=e19]:
+          - link "看看我的作品 ↗" [ref=e20] [cursor=pointer]:
+            - /url: /works
+            - text: 看看我的作品
+            - generic [ref=e21]: ↗
+          - link "读一点笔记 →" [ref=e22] [cursor=pointer]:
+            - /url: /notes
+            - text: 读一点笔记
+            - generic [ref=e23]: →
+      - complementary [ref=e24]:
+        - generic [ref=e25]:
+          - paragraph [ref=e26]: Recently published
+          - heading "最近" [level=2] [ref=e27]
+        - list [ref=e28]:
+          - listitem [ref=e29]:
+            - time [ref=e30]: "02.06"
+            - link [ref=e32] [cursor=pointer]:
+              - /url: /notes/keep-a-small-web
+              - heading "保持一个小小的网站" [level=3] [ref=e33]
+              - paragraph [ref=e34]: 网站不必成为产品，它也可以只是一间持续整理的房间。
+              - text: 笔记
+          - listitem [ref=e35]:
+            - time [ref=e36]: "11.21"
+            - link [ref=e38] [cursor=pointer]:
+              - /url: /notes/spacing-is-a-verb
+              - heading "留白是一种动词" [level=3] [ref=e39]
+              - paragraph [ref=e40]: 界面里的空间不是剩余部分，而是在主动组织阅读顺序。
+              - text: 笔记
+          - listitem [ref=e41]:
+            - time [ref=e42]: "05.09"
+            - link [ref=e44] [cursor=pointer]:
+              - /url: /notes/read-the-error
+              - heading "先把错误读完" [level=3] [ref=e45]
+              - paragraph [ref=e46]: 调试最有效的第一步，常常只是放慢速度，把提示完整读一遍。
+              - text: 笔记
+          - listitem [ref=e47]:
+            - time [ref=e48]: "08.17"
+            - link [ref=e50] [cursor=pointer]:
+              - /url: /notes/walk-without-map
+              - heading "不看地图走一段路" [level=3] [ref=e51]
+              - paragraph [ref=e52]: 偶尔放弃最短路径，才能重新发现自己生活的地方。
+              - text: 笔记
+        - link "查看全部笔记" [ref=e53] [cursor=pointer]:
+          - /url: /notes
+          - text: ↓

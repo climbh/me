@@ -1,0 +1,210 @@
+:root {
+  color-scheme: light;
+  --paper: #ffffff;
+  --paper-raised: #f6f6f3;
+  --ink: #20201d;
+  --ink-soft: #686762;
+  --line: #deded9;
+  --line-strong: #aaa9a2;
+  --accent: var(--ink);
+  --selection: var(--line);
+  --code: #22231f;
+  --font-default: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --serif: var(--font-default);
+  --latin: var(--font-default);
+  --sans: var(--font-default);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #171714;
+  --paper-raised: #1f1f1b;
+  --ink: #e8e3d9;
+  --ink-soft: #a7a198;
+  --line: #3b3933;
+  --line-strong: #656158;
+  --accent: var(--ink);
+  --selection: var(--line);
+  --code: #11120f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--paper);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.7;
+  transition: color 280ms ease,
+  background-color 280ms ease;
+
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--selection);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.archive-display-label {
+  color: transparent;
+  opacity: 0.2;
+  font-family: 'Fira Sans';
+  font-size: clamp(108px, 11vw, 132px);
+  font-weight: 500;
+  line-height: 0.86;
+  letter-spacing: 0.01em;
+
+  -webkit-text-stroke: 4px var(--line-strong);
+  --reveal-opacity: 0.2;
+}
+
+.archive-display-label--year {
+  letter-spacing: 0.08em;
+}
+
+.archive-section {
+  min-height: 196px;
+}
+
+.archive-entry__title {
+  font-size: 19px;
+}
+
+@media (max-width: 800px) {
+  .archive-section {
+    min-height: 188px;
+  }
+
+  .archive-display-label {
+    font-size: clamp(72px, 22vw, 96px);
+  }
+
+  .archive-entry__title {
+    font-size: 17px;
+  }
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
+@keyframes theme-icon-in {
+  from {
+    opacity: 0;
+    transform: rotate(-18deg) scale(0.78);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+}
+
+@keyframes content-cascade-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+
+    filter: blur(3px);
+  }
+  to {
+    opacity: var(--reveal-opacity, 1);
+    transform: translateY(0);
+
+    filter: blur(0);
+  }
+}
+
+.page-enter-active, .page-leave-active {
+  transition: opacity 180ms ease,
+  transform 180ms ease;
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+.work-detail.page-enter-from, .note-detail.page-enter-from {
+  transform: none;
+}
+
+.work-detail.page-enter-active .work-detail__title, .note-detail.page-enter-active .work-detail__title, .work-detail.page-enter-active .work-detail__date, .note-detail.page-enter-active .work-detail__date, .work-detail.page-enter-active .detail-toc__trigger, .note-detail.page-enter-active .detail-toc__trigger, .work-detail.page-enter-active .prose > *, .note-detail.page-enter-active .prose > *, .work-detail.page-enter-active .route-back-command, .note-detail.page-enter-active .route-back-command, .work-archive.page-enter-active .work-category > h2, .work-archive.page-enter-active .work-category li, .note-archive.page-enter-active .year-archive__number, .note-archive.page-enter-active .year-archive li {
+  opacity: 0;
+  animation: content-cascade-in 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.work-detail.page-enter-active .detail-toc__trigger, .note-detail.page-enter-active .detail-toc__trigger {
+  animation-delay: 50ms;
+}
+.work-detail.page-enter-active .work-detail__title, .note-detail.page-enter-active .work-detail__title, .work-archive.page-enter-active .work-category > h2, .note-archive.page-enter-active .year-archive__number {
+  animation-delay: 90ms;
+}
+.work-detail.page-enter-active .work-detail__date, .note-detail.page-enter-active .work-detail__date {
+  animation-delay: 170ms;
+}
+.work-detail.page-enter-active .prose > *, .note-detail.page-enter-active .prose > *, .work-archive.page-enter-active .work-category li, .note-archive.page-enter-active .year-archive li {
+  animation-delay: 240ms;
+}
+.work-detail.page-enter-active .prose > :nth-child(2), .note-detail.page-enter-active .prose > :nth-child(2), .work-archive.page-enter-active li:nth-child(2), .note-archive.page-enter-active li:nth-child(2) {
+  animation-delay: 290ms;
+}
+.work-detail.page-enter-active .prose > :nth-child(3), .note-detail.page-enter-active .prose > :nth-child(3), .work-archive.page-enter-active li:nth-child(3), .note-archive.page-enter-active li:nth-child(3) {
+  animation-delay: 340ms;
+}
+.work-detail.page-enter-active .prose > :nth-child(4), .note-detail.page-enter-active .prose > :nth-child(4), .work-archive.page-enter-active li:nth-child(4), .note-archive.page-enter-active li:nth-child(4) {
+  animation-delay: 390ms;
+}
+.work-detail.page-enter-active .prose > :nth-child(5), .note-detail.page-enter-active .prose > :nth-child(5), .work-archive.page-enter-active li:nth-child(5), .note-archive.page-enter-active li:nth-child(5) {
+  animation-delay: 440ms;
+}
+.work-detail.page-enter-active .prose > :nth-child(6), .note-detail.page-enter-active .prose > :nth-child(6), .work-archive.page-enter-active li:nth-child(6), .note-archive.page-enter-active li:nth-child(6) {
+  animation-delay: 490ms;
+}
+.work-detail.page-enter-active .prose > :nth-child(7), .note-detail.page-enter-active .prose > :nth-child(7), .work-archive.page-enter-active li:nth-child(7), .note-archive.page-enter-active li:nth-child(7) {
+  animation-delay: 540ms;
+}
+.work-detail.page-enter-active .prose > :nth-child(8), .note-detail.page-enter-active .prose > :nth-child(8), .work-archive.page-enter-active li:nth-child(8), .note-archive.page-enter-active li:nth-child(8) {
+  animation-delay: 590ms;
+}
+.work-detail.page-enter-active .prose > :nth-child(n + 9), .note-detail.page-enter-active .prose > :nth-child(n + 9), .work-archive.page-enter-active li:nth-child(n + 9), .note-archive.page-enter-active li:nth-child(n + 9) {
+  animation-delay: 640ms;
+}
+.work-detail.page-enter-active .route-back-command, .note-detail.page-enter-active .route-back-command {
+  animation-delay: 700ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+
+    scroll-behavior: auto !important;
+  }
+}
