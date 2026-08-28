@@ -20,27 +20,28 @@ const { isDark, toggleTheme } = useTheme();
       <AuthorMark class="h-full w-full" />
     </RouterLink>
     <nav
-      class="col-start-2 flex items-center justify-self-end gap-25px text-13px tracking-[0.12em] lt-tablet:justify-center lt-tablet:gap-18px lt-tablet:text-12px"
+      class="site-navigation col-start-2 flex items-center justify-self-end gap-25px text-13px text-ink-soft tracking-[0.12em] lt-tablet:justify-center lt-tablet:gap-18px lt-tablet:text-12px"
       aria-label="主导航"
     >
       <RouterLink
-        class="relative py-12px after:absolute after:inset-x-0 after:bottom-6px after:h-1px after:origin-right after:scale-x-0 after:bg-accent after:transition-transform after:duration-180 hover:after:origin-left hover:after:scale-x-100 [&.router-link-exact-active]:after:origin-left [&.router-link-exact-active]:after:scale-x-100"
+        class="relative py-12px transition-colors duration-180 after:absolute after:inset-x-0 after:bottom-6px after:h-1px after:origin-right after:scale-x-0 after:bg-accent after:transition-transform after:duration-180 hover:text-ink focus-visible:text-ink [&.router-link-exact-active]:after:origin-left [&.router-link-exact-active]:after:scale-x-100"
         to="/notes"
         >笔记</RouterLink
       >
       <RouterLink
-        class="relative py-12px after:absolute after:inset-x-0 after:bottom-6px after:h-1px after:origin-right after:scale-x-0 after:bg-accent after:transition-transform after:duration-180 hover:after:origin-left hover:after:scale-x-100 [&.router-link-exact-active]:after:origin-left [&.router-link-exact-active]:after:scale-x-100"
+        class="relative py-12px transition-colors duration-180 after:absolute after:inset-x-0 after:bottom-6px after:h-1px after:origin-right after:scale-x-0 after:bg-accent after:transition-transform after:duration-180 hover:text-ink focus-visible:text-ink [&.router-link-exact-active]:after:origin-left [&.router-link-exact-active]:after:scale-x-100"
         to="/works"
         >作品</RouterLink
       >
       <RouterLink
-        class="relative py-12px after:absolute after:inset-x-0 after:bottom-6px after:h-1px after:origin-right after:scale-x-0 after:bg-accent after:transition-transform after:duration-180 hover:after:origin-left hover:after:scale-x-100 [&.router-link-exact-active]:after:origin-left [&.router-link-exact-active]:after:scale-x-100"
+        class="relative py-12px transition-colors duration-180 after:absolute after:inset-x-0 after:bottom-6px after:h-1px after:origin-right after:scale-x-0 after:bg-accent after:transition-transform after:duration-180 hover:text-ink focus-visible:text-ink [&.router-link-exact-active]:after:origin-left [&.router-link-exact-active]:after:scale-x-100"
         to="/photos"
         >照片</RouterLink
       >
     </nav>
     <button
-      class="group col-start-3 grid h-42px w-42px cursor-pointer place-items-center justify-self-end border-0 bg-transparent p-0 text-ink-soft transition-colors duration-180 hover:text-ink lt-tablet:h-38px lt-tablet:w-38px"
+      data-theme-toggle
+      class="group relative col-start-3 grid h-42px w-42px cursor-pointer place-items-center justify-self-end border-0 bg-transparent p-0 text-ink-soft transition-colors duration-180 hover:text-ink lt-tablet:h-38px lt-tablet:w-38px"
       type="button"
       :aria-label="isDark ? '切换到亮色主题' : '切换到深色主题'"
       :aria-pressed="isDark"

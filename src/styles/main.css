@@ -1,4 +1,5 @@
-:root {
+:root,
+.theme-reveal-disc[data-theme='light'] {
   color-scheme: light;
   --paper: #ffffff;
   --paper-raised: #f6f6f3;
@@ -15,7 +16,8 @@
   --sans: var(--font-default);
 }
 
-:root[data-theme='dark'] {
+:root[data-theme='dark'],
+.theme-reveal-disc[data-theme='dark'] {
   color-scheme: dark;
   --paper: #171714;
   --paper-raised: #1f1f1b;
@@ -51,6 +53,88 @@ body {
   background-color 280ms ease;
 
   text-rendering: optimizeLegibility;
+}
+
+#app {
+  position: relative;
+  z-index: 1;
+}
+
+.theme-reveal-disc {
+  position: fixed;
+  z-index: 0;
+  border-radius: 50%;
+  background: var(--paper);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  transform-origin: center;
+  will-change: transform;
+}
+
+.theme-reveal-disc--active {
+  animation: theme-disc-reveal var(--theme-transition-duration, 640ms) linear both;
+}
+
+@keyframes theme-disc-reveal {
+  from {
+    transform: translate(-50%, -50%) scale(0);
+  }
+
+  to {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+[data-theme-toggle].theme-toggle--transitioning::after {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+  animation: theme-toggle-pulse 420ms ease-out both;
+}
+
+@keyframes theme-toggle-pulse {
+  from {
+    opacity: 0.7;
+    transform: scale(0.35);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+html.theme-disc-transitioning,
+html.theme-disc-transitioning body {
+  background: var(--theme-transition-old-paper);
+}
+
+/* 圆层移除前先提交最终配色，避免背景再次执行 transition 产生闪动。 */
+html.theme-transition-settling,
+html.theme-transition-settling body,
+html.theme-transition-settling body *,
+html.theme-transition-settling body *::before,
+html.theme-transition-settling body *::after {
+  transition: none !important;
+}
+
+/* 主题切换时让页面颜色与扩散圆使用同一条时间线。 */
+html.theme-transitioning body,
+html.theme-transitioning body *,
+html.theme-transitioning body *::before,
+html.theme-transitioning body *::after {
+  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, box-shadow;
+  transition-duration: var(--theme-transition-duration, 640ms);
+  transition-timing-function: linear;
+}
+
+/* 导航文字只继承 body 的颜色插值，避免父子重复过渡导致末尾跳色。 */
+html.theme-transitioning .site-navigation a {
+  transition-property: none;
 }
 
 ::selection {

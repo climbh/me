@@ -6,6 +6,7 @@ import NotesPage from './pages/NotesPage.vue'
 import NoteDetailPage from './pages/NoteDetailPage.vue'
 import PhotosPage from './pages/PhotosPage.vue'
 import NotFoundPage from './pages/NotFoundPage.vue'
+import { site } from './site'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -23,11 +24,11 @@ const router = createRouter({
 
 router.afterEach((to) => {
   const routeTitles: Record<string, string> = {
-    home: '林默 · 作品与笔记',
-    works: '作品 · 林默',
-    notes: '笔记 · 林默',
-    photos: '照片 · 林默',
-    'not-found': '页面未找到 · 林默',
+    home: site.name,
+    works: `作品 - ${site.name}`,
+    notes: `笔记 - ${site.name}`,
+    photos: `照片 - ${site.name}`,
+    'not-found': `页面未找到 · ${site.name}`,
   }
   const name = typeof to.name === 'string' ? to.name : ''
   if (routeTitles[name]) document.title = routeTitles[name]
