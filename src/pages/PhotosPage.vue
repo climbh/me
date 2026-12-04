@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import "img-auto-parallax/define";
 import { Icon } from "@iconify/vue";
 import info from "@iconify-icons/lucide/info";
 import lock from "@iconify-icons/lucide/lock";
@@ -224,7 +225,9 @@ function closeOnBackdrop(event: MouseEvent) {
     <button
       class="photo-layout-toggle fixed left-46px top-116px z-30 grid h-32px w-32px cursor-pointer place-items-center border-0 bg-transparent p-0 text-ink-soft transition duration-180 hover:text-ink lt-tablet:left-22px lt-tablet:top-68px"
       type="button"
-      :aria-label="layoutMode === 'grid' ? '切换到等高行相册' : '切换到规则网格'"
+      :aria-label="
+        layoutMode === 'grid' ? '切换到等高行相册' : '切换到规则网格'
+      "
       :title="layoutMode === 'grid' ? '等高行相册' : '规则网格'"
       @click="switchLayoutMode"
     >
@@ -255,13 +258,17 @@ function closeOnBackdrop(event: MouseEvent) {
           :aria-label="`查看大图：${photo.caption}`"
           @click="openPhoto(photo, $event)"
         >
-          <img
+          <img-auto-parallax
             v-if="canViewPhoto(photo)"
-            class="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.025]"
+            class="block h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.025]"
             :src="photo.image"
             :alt="photo.alt"
             :loading="index < 2 ? 'eager' : 'lazy'"
             decoding="async"
+            focus-blur="0.4"
+            focus-blur-on="hover"
+            smoothing="300"
+            trigger="hover"
           />
           <span
             v-else
@@ -385,11 +392,16 @@ function closeOnBackdrop(event: MouseEvent) {
         v-if="selectedPhoto"
         class="grid max-h-[92vh] max-w-[92vw] place-items-center gap-14px"
       >
-        <img
-          class="block max-h-[82vh] max-w-[92vw] object-contain shadow-[0_28px_80px_rgba(0,0,0,0.38)]"
-          :src="selectedPhoto.image"
-          :alt="selectedPhoto.alt"
-        />
+        <div
+          class="photo-viewer__frame"
+          :style="`--viewer-ratio: ${selectedPhoto.width / selectedPhoto.height}`"
+        >
+          <img-auto-parallax
+            class="block h-full w-full object-contain shadow-[0_28px_80px_rgba(0,0,0,0.38)]"
+            :src="selectedPhoto.image"
+            :alt="selectedPhoto.alt"
+          />
+        </div>
       </div>
     </dialog>
   </main>
@@ -402,6 +414,7 @@ function closeOnBackdrop(event: MouseEvent) {
 
 .photo-grid--grid {
   display: grid;
+
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
@@ -411,9 +424,9 @@ function closeOnBackdrop(event: MouseEvent) {
 }
 
 .photo-grid--justified::after {
-  min-width: 28%;
   flex-basis: 320px;
   flex-grow: 999;
+  min-width: 28%;
   content: "";
 }
 
@@ -433,6 +446,13 @@ function closeOnBackdrop(event: MouseEvent) {
 .photo-viewer {
   width: 100vw;
   height: 100vh;
+}
+
+.photo-viewer__frame {
+  width: min(92vw, calc(82vh * var(--viewer-ratio)));
+  max-height: 82vh;
+
+  aspect-ratio: var(--viewer-ratio);
 }
 
 .photo-viewer[open] {

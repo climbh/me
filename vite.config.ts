@@ -22,6 +22,17 @@ export default defineConfig({
       },
     },
     UnoCSS(),
-    vue(),
+    vue({
+      template: {
+        compilerOptions: {
+          // <img-auto-parallax> 由库注册，交给浏览器按 WebComponent 渲染。
+          isCustomElement: (tag) => tag === 'img-auto-parallax',
+        },
+      },
+    }),
   ],
+  // onnxruntime-web 自带 wasm 资源，预打包会破坏其资源路径，交给运行时按需加载。
+  optimizeDeps: {
+    exclude: ['onnxruntime-web'],
+  },
 })
